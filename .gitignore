@@ -1,4 +1,5 @@
 node_modules
 *.bin
+*.z64
 temp
 dist

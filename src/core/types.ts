@@ -75,13 +75,13 @@ export interface MethodArrayFieldLength {
     lengthField: string;
 }
 
-export interface MethodCustom<T extends StructuredNode = StructuredNode> {
+export interface MethodCustom<T = unknown> {
     type: "custom";
     read: (reader: ByteReader, parseContext: ParseContext) => T;
-    write: (writer: ByteWriter, node: T, writeContext: WriteContext, state: WriteState) => void;
+    write: (writer: ByteWriter, data: T, writeContext: WriteContext, state: WriteState) => void;
 }
 
-export type ComplexMethod = MethodBytes | MethodStruct | MethodOffset | MethodArrayFixedLength | MethodArrayFieldLength | MethodCustom;
+export type ComplexMethod = MethodBytes | MethodStruct | MethodOffset | MethodArrayFixedLength | MethodArrayFieldLength | MethodCustom<any>;
 
 export type Method = PrimitiveType | ComplexMethod;
 
@@ -121,9 +121,9 @@ export interface ArrayFieldLengthNode extends NodeMetadata {
     data: StructuredNode[];
 }
 
-export interface CustomNode extends NodeMetadata {
+export interface CustomNode<T = unknown> extends NodeMetadata {
     type: "custom";
-    data: StructuredNode;
+    data: T;
 }
 
 export type ComplexStructuredNode = BytesNode | StructNode | OffsetNode | ArrayFixedLengthNode | ArrayFieldLengthNode | CustomNode;

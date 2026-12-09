@@ -375,7 +375,7 @@ function debugAttachTextureToDocument(texType: ModelTextureTypeEnum, palette: nu
         case ModelTextureTypeEnum.RGBA32: {
             for (let y = 0; y < h; y++) {
                 for (let x = 0; x < w; x++) {
-                    let color = Number(textureData[(y * w + x) << 2] | (textureData[((y * w + x) << 2) | 1] << 8) | (textureData[((y * w + x) << 2) | 2] << 16) | (textureData[((y * w + x) << 2) | 3] << 24));
+                    let color = Number((textureData[(y * w + x) << 2] << 0) | (textureData[((y * w + x) << 2) | 1] << 8) | (textureData[((y * w + x) << 2) | 2] << 16) | (textureData[((y * w + x) << 2) | 3] << 24));
                     ctx.fillStyle = numberColorToCSSColor(color);
                     ctx.fillRect(x, h - 1 - y, 1, 1);
                 }

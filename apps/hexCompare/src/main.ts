@@ -3,7 +3,9 @@ import "./style.css";
 import * as ParsoBinarie from "../../../src/index.js";
 
 // import modelBin from "../../../binaries/model/02DF.model.bin?url";
-import modelBin from "../../../binaries/model/02E6.model.bin?url";
+// import modelBin from "../../../binaries/model/02E6.model.bin?url";
+// import modelBin from "../../../binaries/model/02D1.model.bin?url";
+import modelBin from "../../../binaries/model/034D.model.bin?url";
 
 const MODIFY = false; // set to false to skip modification and just compare original and round-trip data
 
